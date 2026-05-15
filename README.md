@@ -1,5 +1,7 @@
 # The Archivist
 
+> **Status — work in progress.** v1.0 ships the offline reader, the bundled 3-category MVP corpus, the installer, and the optional RAG chat. Active work in progress: full sacred-texts.com mirror, search ranking improvements, more personas, and Mac/Linux installers. Treat the v1.0 surface as stable; everything past it as evolving.
+
 The Archivist v1.0 is an offline-first Progressive Web App for browsing,
 searching, and reading a local mirror of public-domain content from
 [sacred-texts.com](https://sacred-texts.com). The corpus is bundled as a
