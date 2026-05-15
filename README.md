@@ -194,11 +194,11 @@ Design and pipeline notes live in `ARCHITECTURE.md`.
 
 ## Screenshots
 
-![Reader UI](docs/screenshots/01-reader.png)
+![Welcome to the Citadel - character intro modal shown on first launch; choose a narrator persona for the Archivist chat](docs/screenshots/01-welcome.png)
 
-![Search](docs/screenshots/02-search.png)
+![Citadel Floorplan - library overview, each card is a hall corresponding to one of the 40+ tradition codes mirrored from sacred-texts.com](docs/screenshots/02-floorplan.png)
 
-![Archivist Chat](docs/screenshots/03-archivist.png)
+![Inside a hall - reading list for the Hindu collection (139 texts), with sidebar navigation and the medieval reader theme](docs/screenshots/03-reading-list.png)
 
 ## Sources
 
