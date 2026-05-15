@@ -1,0 +1,175 @@
+/* Medieval Theme Custom Styles */
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #2d1b0e;
+  border-left: 1px solid #c9a959;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #5c4a1a, #3d2b1f);
+  border: 1px solid #c9a959;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #8b6914, #5c4a1a);
+}
+
+/* Ornate border utility */
+.ornate-border {
+  border: 2px solid #c9a959;
+  box-shadow: 
+    inset 0 0 10px rgba(201, 169, 89, 0.1),
+    0 0 10px rgba(201, 169, 89, 0.1);
+  position: relative;
+}
+
+.ornate-border::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  right: 3px;
+  bottom: 3px;
+  border: 1px solid rgba(201, 169, 89, 0.3);
+  pointer-events: none;
+}
+
+/* Parchment card style */
+.parchment-card {
+  background: linear-gradient(135deg, #3d2b1f 0%, #2d1b0e 100%);
+  border: 1px solid #c9a959;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Gold text glow */
+.gold-glow {
+  color: #c9a959;
+  text-shadow: 0 0 8px rgba(201, 169, 89, 0.4);
+}
+
+/* Medieval button style */
+.medieval-btn {
+  background: linear-gradient(180deg, #5c4a1a 0%, #3d2b1f 100%);
+  border: 1px solid #c9a959;
+  color: #f4e4c1;
+  padding: 0.5rem 1.25rem;
+  font-family: 'MedievalSharp', cursive;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.medieval-btn:hover {
+  background: linear-gradient(180deg, #8b6914 0%, #5c4a1a 100%);
+  box-shadow: 0 0 12px rgba(201, 169, 89, 0.3);
+}
+
+.medieval-btn:active {
+  transform: translateY(1px);
+}
+
+/* Content viewer styles */
+.content-viewer {
+  background: #f4e4c1;
+  color: #2d1b0e;
+  padding: 2rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.8;
+  border: 2px solid #c9a959;
+}
+
+.content-viewer h1,
+.content-viewer h2,
+.content-viewer h3 {
+  font-family: 'MedievalSharp', cursive;
+  color: #3d2b1f;
+  margin-bottom: 0.75rem;
+}
+
+.content-viewer p {
+  margin-bottom: 1rem;
+  text-indent: 1.5em;
+}
+
+.content-viewer a {
+  color: #8b6914;
+  text-decoration: underline;
+}
+
+/* Divider ornament */
+.ornate-divider {
+  text-align: center;
+  margin: 1rem 0;
+  color: #c9a959;
+  font-size: 1.25rem;
+  letter-spacing: 0.5em;
+}
+
+/* Sidebar active state */
+.sidebar-item-active {
+  background: linear-gradient(90deg, rgba(201, 169, 89, 0.2) 0%, transparent 100%);
+  border-left: 3px solid #c9a959;
+}
+
+/* Category grid card */
+.category-card {
+  background: linear-gradient(135deg, #3d2b1f 0%, #2d1b0e 100%);
+  border: 1px solid rgba(201, 169, 89, 0.4);
+  border-radius: 4px;
+  padding: 1rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.category-card:hover {
+  border-color: #c9a959;
+  box-shadow: 0 0 16px rgba(201, 169, 89, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Search input medieval style */
+.medieval-input {
+  background: #1a0f06;
+  border: 1px solid #c9a959;
+  color: #f4e4c1;
+  padding: 0.625rem 1rem;
+  font-family: Georgia, serif;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.medieval-input:focus {
+  box-shadow: 0 0 8px rgba(201, 169, 89, 0.3);
+  border-color: #e0c878;
+}
+
+.medieval-input::placeholder {
+  color: rgba(244, 228, 193, 0.4);
+}
+
+/* Loading animation */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.loading-flicker {
+  animation: flicker 1.5s ease-in-out infinite;
+}
+
+/* Hidden Familiar glyph in the footer — slow, faint pulse that only
+   plays before discovery. After the first click it goes to a static
+   half-opacity link. */
+@keyframes familiar-pulse {
+  0%, 100% { opacity: 0.18; transform: translateY(-50%) scale(1); }
+  50%      { opacity: 0.5;  transform: translateY(-50%) scale(1.12); }
+}
+.familiar-glyph-pulse {
+  animation: familiar-pulse 4.5s ease-in-out infinite;
+}

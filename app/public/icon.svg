@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#3d2b1f" />
+      <stop offset="100%" stop-color="#1a0f06" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e0c878" />
+      <stop offset="100%" stop-color="#8b6914" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" fill="url(#bg)" />
+  
+  <g transform="translate(32 32)" stroke="url(#gold)" stroke-width="1.28" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- outer ring -->
+    <circle r="24.96" stroke="url(#gold)" stroke-width="0.96" />
+    <!-- four-pointed star -->
+    <path d="M 0 -17.6 L 3.84 -3.84 L 17.6 0 L 3.84 3.84 L 0 17.6 L -3.84 3.84 L -17.6 0 L -3.84 -3.84 Z" fill="url(#gold)" stroke="none" />
+    <!-- inner circle -->
+    <circle r="5.76" fill="#1a0f06" stroke="url(#gold)" stroke-width="0.768" />
+  </g>
+</svg>
