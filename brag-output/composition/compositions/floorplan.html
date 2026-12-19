@@ -1,0 +1,107 @@
+<template>
+  <style>
+    @font-face { font-family: "MedievalSharp"; src: url("assets/fonts/MedievalSharp.woff2") format("woff2"); font-weight: 400; }
+    #root { position: absolute; inset: 0; font-family: "EB Garamond", serif; color: #f4e4c1; }
+    #fp-app { position: absolute; inset: 0; }
+    #fp-header {
+      position: absolute; left: 0; top: 0; right: 0; height: 120px;
+      background: rgba(26,15,6,0.88); border-bottom: 2px solid #c9a959;
+      display: flex; align-items: center; padding: 0 64px 0 112px;
+    }
+    #fp-brand { display: flex; flex-direction: column; gap: 4px; }
+    #fp-brand-name { font-family: "MedievalSharp", serif; font-size: 48px; color: #c9a959; text-shadow: 0 0 8px rgba(201,169,89,0.4); line-height: 1; }
+    #fp-brand-sub { font-style: italic; font-size: 19px; color: #e0c878; }
+    #fp-count { margin-left: auto; font-size: 24px; color: #e0c878; font-variant-numeric: tabular-nums; }
+    #fp-side {
+      position: absolute; left: 0; top: 122px; width: 300px; bottom: 0;
+      background: rgba(26,15,6,0.6); border-right: 1px solid rgba(201,169,89,0.35);
+      padding-top: 30px;
+    }
+    .fp-nav-h { font-size: 16px; letter-spacing: 0.25em; color: #b8943d; padding: 0 22px 18px; }
+    .fp-nav { font-family: "MedievalSharp", serif; font-size: 23px; color: #f4e4c1; padding: 22px 40px; }
+    .fp-nav.active { background: linear-gradient(90deg, rgba(201,169,89,0.25) 0%, rgba(201,169,89,0) 100%); border-left: 4px solid #c9a959; color: #e0c878; }
+    #fp-main { position: absolute; left: 340px; top: 150px; right: 64px; }
+    #fp-title { font-family: "MedievalSharp", serif; font-size: 46px; color: #c9a959; line-height: 1.1; }
+    #fp-line { font-style: italic; font-size: 26px; color: #e0c878; margin-top: 14px; }
+    #fp-orn { text-align: center; color: #c9a959; font-size: 26px; letter-spacing: 0.9em; margin: 18px 0 26px; }
+    #fp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .fp-card {
+      height: 128px; display: flex; align-items: center; gap: 20px; padding: 0 30px;
+      background: linear-gradient(135deg, #3d2b1f 0%, #2d1b0e 100%);
+      border: 1px solid rgba(201,169,89,0.6); border-radius: 4px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+    }
+    .fp-glyph { width: 34px; font-size: 32px; color: #e0c878; text-align: center; flex: none; }
+    .fp-name { font-family: "MedievalSharp", serif; font-size: 25px; color: #f4e4c1; white-space: nowrap; }
+    .fp-label { font-style: italic; font-size: 19px; color: #e0c878; margin-top: 4px; }
+    .fp-label b { font-style: normal; font-weight: 400; color: #d4b978; }
+  </style>
+  <div id="root" data-composition-id="floorplan" data-width="1920" data-height="1080">
+    <div id="fp-app" class="clip" data-start="0" data-duration="4.9">
+      <div id="fp-header">
+        <div id="fp-brand">
+          <div id="fp-brand-name">The Archivist</div>
+          <div id="fp-brand-sub">Offline AI Companion for Sacred Literature</div>
+        </div>
+        <div id="fp-count"><span id="fp-count-n">0</span> texts in residence</div>
+      </div>
+      <div id="fp-side">
+        <div class="fp-nav-h">NAVIGATION</div>
+        <div class="fp-nav">The Archivist</div>
+        <div class="fp-nav active">Browse Archive</div>
+        <div class="fp-nav">Search Texts</div>
+        <div class="fp-nav">✒&#xFE0E; My Notes</div>
+        <div class="fp-nav">The Desk</div>
+        <div class="fp-nav">Archive Info</div>
+      </div>
+      <div id="fp-main">
+        <h2 id="fp-title">The Citadel Floorplan</h2>
+        <p id="fp-line">Every tradition has its room. Step inside.</p>
+        <div id="fp-orn">✸ ✸ ✸</div>
+        <div id="fp-grid">
+          <div class="fp-card" id="fp-c0"><div class="fp-glyph"></div><div><div class="fp-name">The Hall of the Vedas</div><div class="fp-label">Hinduism <b>· 139</b></div></div></div>
+          <div class="fp-card" id="fp-c1"><div class="fp-glyph">☸&#xFE0E;</div><div><div class="fp-name">The Lotus Hall</div><div class="fp-label">Buddhism <b>· 195</b></div></div></div>
+          <div class="fp-card" id="fp-c2"><div class="fp-glyph"></div><div><div class="fp-name">The Riverhouse</div><div class="fp-label">Egyptian</div></div></div>
+          <div class="fp-card" id="fp-c3"><div class="fp-glyph">⊛</div><div><div class="fp-name">The Hermetic Chamber</div><div class="fp-label">Esoteric <b>· 175</b></div></div></div>
+          <div class="fp-card" id="fp-c4"><div class="fp-glyph">✝&#xFE0E;</div><div><div class="fp-name">The Synaxis</div><div class="fp-label">Bible</div></div></div>
+          <div class="fp-card" id="fp-c5"><div class="fp-glyph">☦&#xFE0E;</div><div><div class="fp-name">The Cathedral</div><div class="fp-label">Christianity</div></div></div>
+          <div class="fp-card" id="fp-c6"><div class="fp-glyph">☪&#xFE0E;</div><div><div class="fp-name">The House of Wisdom</div><div class="fp-label">Islam</div></div></div>
+          <div class="fp-card" id="fp-c7"><div class="fp-glyph">✡&#xFE0E;</div><div><div class="fp-name">The Scriptorium</div><div class="fp-label">Judaism</div></div></div>
+          <div class="fp-card" id="fp-c8"><div class="fp-glyph">⊕</div><div><div class="fp-name">The Veiled Chamber</div><div class="fp-label">Gnosticism</div></div></div>
+          <div class="fp-card" id="fp-c9"><div class="fp-glyph"></div><div><div class="fp-name">The Pillared Court</div><div class="fp-label">Classics</div></div></div>
+          <div class="fp-card" id="fp-c10"><div class="fp-glyph">✦</div><div><div class="fp-name">The Crossroads</div><div class="fp-label">Legends &amp; Sagas</div></div></div>
+          <div class="fp-card" id="fp-c11"><div class="fp-glyph"></div><div><div class="fp-name">The Council Lodge</div><div class="fp-label">Native American</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // Blur swap in: the app chrome arrives on the same stage
+      tl.fromTo("#fp-header, #fp-side", { opacity: 0, filter: "blur(8px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 0);
+      tl.fromTo("#fp-title", { opacity: 0, filter: "blur(8px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.25);
+      tl.fromTo("#fp-line", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.5);
+      tl.fromTo("#fp-orn", { opacity: 0 }, { opacity: 0.9, duration: 0.3, ease: "power2.out" }, 0.6);
+
+      // beat-grid: card pairs at 5.34, 6.00, 6.56, 7.09, 7.64, 8.19s (scene starts at 4.40s)
+      const beats = [5.34, 6.00, 6.56, 7.09, 7.64, 8.19].map(b => +(b - 4.4).toFixed(2));
+      beats.forEach((t, i) => {
+        [2 * i, 2 * i + 1].forEach((c, j) => {
+          tl.fromTo(`#fp-c${c}`, { opacity: 0, y: 18, filter: "blur(6px)" },
+            { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, t + j * 0.06);
+        });
+      });
+
+      // Counter counts up and settles on the strong cue. beat-locked: 8.74s (local 4.34s)
+      tl.fromTo("#fp-count-n", { textContent: 0 },
+        { textContent: 509, snap: { textContent: 1 }, duration: 3.4, ease: "power2.out" }, 0.94);
+
+      // Exit: blur swap
+      tl.to("#fp-header, #fp-side, #fp-main", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 4.66);
+      window.__timelines["floorplan"] = tl;
+    })();
+  </script>
+</template>

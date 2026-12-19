@@ -1,0 +1,44 @@
+<template>
+  <style>
+    @font-face { font-family: "MedievalSharp"; src: url("assets/fonts/MedievalSharp.woff2") format("woff2"); font-weight: 400; }
+    #root { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #hook-stack { display: flex; flex-direction: column; align-items: center; gap: 34px; }
+    #hook-title {
+      font-family: "MedievalSharp", serif; font-size: 168px; line-height: 1; color: #c9a959;
+      text-shadow: 0 0 28px rgba(201,169,89,0.45); letter-spacing: 0.01em; white-space: nowrap;
+    }
+    #hook-title span { display: inline-block; }
+    #hook-orn { font-size: 34px; color: #c9a959; letter-spacing: 0.9em; padding-left: 0.9em; }
+    #hook-sub {
+      font-family: "EB Garamond", serif; font-style: italic; font-size: 56px; color: #f4e4c1;
+      letter-spacing: 0.01em;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div id="hook-stack">
+      <h1 id="hook-title" class="clip" data-start="0" data-duration="4.4"></h1>
+      <div id="hook-orn" class="clip" data-start="0" data-duration="4.4">✸ ✸ ✸</div>
+      <p id="hook-sub" class="clip" data-start="0" data-duration="4.4">A hush-lit archive of the world's sacred writings.</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const title = document.getElementById("hook-title");
+      const word = "The Archivist";
+      title.innerHTML = word.split("").map((c, i) =>
+        `<span class="hook-ch" id="hook-ch-${i}">${c === " " ? "&nbsp;" : c}</span>`).join("");
+
+      const tl = gsap.timeline({ paused: true });
+      // Title, letter by letter: 0.07s apart, opacity 0.3 -> 1 with a slight blur (name treatment)
+      tl.fromTo(".hook-ch", { opacity: 0, filter: "blur(6px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out", stagger: 0.07 }, 0.45);
+      tl.fromTo("#hook-orn", { opacity: 0 }, { opacity: 0.9, duration: 0.5, ease: "power2.out" }, 1.45);
+      // Subtitle: the whole line blurs in, then holds dead still (8 words, ~2.2s hold)
+      tl.fromTo("#hook-sub", { opacity: 0, filter: "blur(8px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.9);
+      // Exit: blur swap on one stage (the ground never cuts)
+      tl.to("#hook-stack", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 4.15);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

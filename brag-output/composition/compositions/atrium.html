@@ -1,0 +1,134 @@
+<template>
+  <style>
+    @font-face { font-family: "MedievalSharp"; src: url("assets/fonts/MedievalSharp.woff2") format("woff2"); font-weight: 400; }
+    #root { position: absolute; inset: 0; font-family: "EB Garamond", serif; color: #f4e4c1; }
+    #at-wrap { position: absolute; left: 50%; top: 92px; width: 1280px; margin-left: -640px; }
+    #at-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 20px; }
+    #at-title { font-family: "MedievalSharp", serif; font-size: 50px; color: #c9a959; text-shadow: 0 0 8px rgba(201,169,89,0.4); line-height: 1.1; }
+    #at-note { font-style: italic; font-size: 21px; color: #d4b978; margin-top: 6px; }
+    #at-toggle { display: flex; gap: 8px; font-family: "MedievalSharp", serif; font-size: 22px; }
+    .at-tog { padding: 8px 20px; border: 1px solid rgba(201,169,89,0.5); border-radius: 2px; color: #d4b978; }
+    .at-tog.on { background: rgba(201,169,89,0.22); border-color: #c9a959; color: #f4e4c1; }
+    #at-panel {
+      height: 560px; padding: 34px 36px; position: relative;
+      background: linear-gradient(135deg, #3d2b1f 0%, #2d1b0e 100%);
+      border: 1px solid #c9a959; border-radius: 4px; box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    }
+    #at-user {
+      position: absolute; right: 36px; top: 34px; max-width: 760px; padding: 14px 22px;
+      background: rgba(201,169,89,0.16); border: 1px solid rgba(201,169,89,0.45); border-radius: 2px;
+      font-size: 27px; color: #f4e4c1;
+    }
+    #at-thinking { position: absolute; left: 36px; top: 132px; font-style: italic; font-size: 24px; color: #d4b978; }
+    #at-reply {
+      position: absolute; left: 36px; top: 132px; width: 1000px; padding: 22px 26px;
+      background: rgba(26,15,6,0.55); border: 1px solid rgba(201,169,89,0.35); border-radius: 2px;
+      font-size: 30px; line-height: 1.5; color: #f4e4c1;
+    }
+    #at-who { font-family: "MedievalSharp", serif; font-size: 21px; color: #d4b978; margin-right: 10px; }
+    .at-w { display: inline-block; white-space: pre; }
+    #at-sources { position: absolute; left: 36px; top: 360px; display: flex; flex-direction: column; gap: 16px; }
+    #at-books { display: flex; align-items: center; gap: 14px; font-size: 22px; }
+    #at-books-h { font-family: "MedievalSharp", serif; color: #d4b978; }
+    #at-pill { padding: 4px 14px; border: 1px solid rgba(201,169,89,0.6); border-radius: 2px; color: #f4e4c1; }
+    #at-pill i { font-style: normal; color: #b8943d; margin-left: 8px; }
+    #at-save { font-family: "MedievalSharp", serif; font-size: 21px; color: #e0c878; }
+    #at-inputrow { display: flex; gap: 12px; margin-top: 18px; }
+    #at-input {
+      flex: 1; height: 72px; position: relative; padding: 0 22px; display: flex; align-items: center;
+      background: #1a0f06; border: 1px solid #c9a959; border-radius: 2px; font-size: 27px;
+    }
+    #at-ph { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); color: #a08a66; }
+    #at-typed { color: #f4e4c1; white-space: pre; }
+    #at-typed span { opacity: 0; }
+    #at-send {
+      width: 150px; height: 72px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(180deg, #5c4a1a 0%, #3d2b1f 100%); border: 1px solid #c9a959;
+      font-family: "MedievalSharp", serif; font-size: 26px; color: #f4e4c1; border-radius: 2px;
+    }
+    #at-caption {
+      position: absolute; left: 0; right: 0; top: 968px; text-align: center;
+      font-family: "MedievalSharp", serif; font-size: 40px; color: #c9a959; text-shadow: 0 0 12px rgba(201,169,89,0.45);
+    }
+  </style>
+  <div id="root" data-composition-id="atrium" data-width="1920" data-height="1080">
+    <div id="at-app" class="clip" data-start="0" data-duration="8.1">
+      <div id="at-wrap">
+        <div id="at-head">
+          <div>
+            <h2 id="at-title">🕯️ The Citadel Atrium</h2>
+            <p id="at-note">Maeve is a storyteller — for the exact words, walk into the room she names.</p>
+          </div>
+          <div id="at-toggle"><div class="at-tog on">🕯️ Maeve</div><div class="at-tog">📜 Cassian</div></div>
+        </div>
+        <div id="at-panel">
+          <div id="at-user">Read me something curious about the dawn.</div>
+          <div id="at-thinking">Maeve is thinking...</div>
+          <div id="at-reply"><span id="at-who">🕯️ Maeve:</span><span class="at-w">Ah, </span><span class="at-w">the </span><span class="at-w">Dawn. </span><span class="at-w">The </span><span class="at-w">Vedic </span><span class="at-w">poets </span><span class="at-w">called </span><span class="at-w">her </span><span class="at-w">Ushas, </span><span class="at-w">and </span><span class="at-w">sang </span><span class="at-w">that </span><span class="at-w">she </span><span class="at-w">wakes </span><span class="at-w">every </span><span class="at-w">creature </span><span class="at-w">to </span><span class="at-w">its </span><span class="at-w">work.</span></div>
+          <div id="at-sources">
+            <div id="at-books"><span id="at-books-h">📖 Books in these passages:</span><span id="at-pill">A Vedic Reader (Excerpts)<i>· TOC</i></span></div>
+            <div id="at-save">✦ Save to Archive</div>
+          </div>
+        </div>
+        <div id="at-inputrow">
+          <div id="at-input">
+            <span id="at-ph">Ask the archive...</span>
+            <span id="at-typed"></span>
+          </div>
+          <div id="at-send">Send</div>
+        </div>
+      </div>
+      <div id="at-caption">Answers only from the archive.</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const q = "Read me something curious about the dawn.";
+      document.getElementById("at-typed").innerHTML =
+        q.split("").map((c, i) => `<span id="at-k${i}">${c}</span>`).join("");
+
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#at-user, #at-thinking, #at-reply, #at-sources, #at-caption", { opacity: 0 }, 0);
+
+      // Blur swap in
+      tl.fromTo("#at-wrap", { opacity: 0, filter: "blur(8px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 0);
+
+      // Typing: placeholder gives way, characters land 0.043s apart (0.55s -> 2.3s)
+      tl.set("#at-ph", { opacity: 0 }, 0.55);
+      for (let i = 0; i < q.length; i++) tl.set(`#at-k${i}`, { opacity: 1 }, 0.55 + i * 0.043);
+
+      // Simulated click on Send at 2.45s (absolute 11.75s)
+      tl.fromTo("#at-send", { scale: 1, filter: "brightness(1)" },
+        { scale: 0.94, filter: "brightness(1.5)", duration: 0.08, ease: "power2.out" }, 2.45);
+      tl.to("#at-send", { scale: 1, filter: "brightness(1)", duration: 0.2, ease: "power2.out" }, 2.53);
+      tl.set("#at-typed", { opacity: 0 }, 2.55);
+      tl.set("#at-ph", { opacity: 1 }, 2.55);
+
+      // The question moves into the conversation
+      tl.fromTo("#at-user", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 2.55);
+
+      // "Maeve is thinking..." flickers briefly
+      tl.fromTo("#at-thinking", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 2.68);
+      tl.to("#at-thinking", { opacity: 0.6, duration: 0.12, ease: "sine.inOut" }, 2.8);
+      tl.to("#at-thinking", { opacity: 0, duration: 0.08 }, 2.95);
+
+      // Reply streams in word by word (3.0s -> ~3.7s)
+      tl.fromTo("#at-reply", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out" }, 3.0);
+      tl.fromTo(".at-w", { opacity: 0, filter: "blur(4px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.037 }, 3.02);
+
+      // Sources land. beat-locked: 13.11s (local 3.81s)
+      tl.fromTo("#at-sources", { opacity: 0, y: 10, filter: "blur(6px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 3.81);
+
+      // Caption: the whole line blurs in, then holds
+      tl.fromTo("#at-caption", { opacity: 0, filter: "blur(8px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 4.6);
+
+      // Exit: blur swap
+      tl.to("#at-wrap, #at-caption", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 7.86);
+      window.__timelines["atrium"] = tl;
+    })();
+  </script>
+</template>

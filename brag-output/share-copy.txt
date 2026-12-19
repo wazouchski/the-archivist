@@ -1,0 +1,2 @@
+Introducing The Archivist: a hush-lit archive of the world's sacred writings, with a local AI librarian who answers only from the books.
+No server. No cloud. No telemetry.
